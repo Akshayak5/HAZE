@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — HAZE</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-split">
+  <div class="auth-visual">
+    <div class="brand"><span class="dot"></span>HAZE</div>
+    <div class="brand-sub">B E A U T Y</div>
+    <h1>Shade-true beauty, delivered to your door.</h1>
+    <p>Track orders, save your shade matches, and pick up your bag right where you left it.</p>
+    <div class="swatch-strip" style="margin-top:40px;">
+      <span class="swatch" style="background:#FF8FB8"></span>
+      <span class="swatch" style="background:#FFC8A2"></span>
+      <span class="swatch" style="background:#C8A8E9"></span>
+      <span class="swatch" style="background:#A8E6CF"></span>
+      <span class="swatch" style="background:#FFD66B"></span>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="auth-subtitle">Log in to continue shopping</p>
+
+      <form class="form-grid" id="login-form">
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+        <div class="auth-remember-row">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="#" style="color:var(--rose);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p id="login-error" style="color:var(--rose); font-size:0.85rem;"></p>
+        <p style="font-size:0.9rem; text-align:center;">Don't have an account? <a href="/register.html" style="color:var(--rose);">Create Account</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+  // A single login form for everyone. Whether this account happens to be
+  // an admin (Users.IsAdmin = 1 in the database) decides where it lands —
+  // there's no separate "Login as Admin" path anymore.
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const result = await Api.login({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+      });
+      location.href = result.isAdmin ? "/admin.html" : "/index.html";
+    } catch (err) {
+      document.getElementById("login-error").textContent = err.message;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — HAZE</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="access-check" class="login-box">
+  <p style="text-align:center; margin:0;">Checking access…</p>
+</div>
+
+<div id="access-denied" class="login-box" style="display:none;">
+  <h2 style="font-family:var(--font-display);">Admins only</h2>
+  <p>Log in with an admin account to view this dashboard.</p>
+  <a href="/login.html"><button class="btn btn-primary btn-block">Go to login</button></a>
+</div>
+
+<div class="admin-shell" id="admin-shell" style="display:none;">
+  <aside class="admin-nav">
+    <h2>HAZE</h2>
+    <p style="opacity:0.7; font-size:0.8rem;">Admin dashboard</p>
+    <button type="button" id="back-btn-dashboard" style="margin:14px 0; text-align:left; opacity:0.85;">← Back</button>
+    <br>
+    <button class="active" data-tab="reports">Reports</button>
+    <button data-tab="products">Products</button>
+    <button data-tab="categories">Categories</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="payments">Payments</button>
+    <button data-tab="inventory">Inventory</button>
+    <button data-tab="customers">Customers</button>
+    <button id="logout-btn" style="margin-top:20px; color:#e39;">Log out</button>
+  </aside>
+  <main class="admin-main">
+
+    <!-- Reports & Sales -->
+    <div id="tab-reports">
+      <h1>Sales & Reports</h1>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:20px 0;">
+        <div class="cart-summary"><div class="product-brand">Total Revenue</div><div style="font-family:var(--font-mono); font-size:1.4rem;" id="stat-revenue">–</div></div>
+        <div class="cart-summary"><div class="product-brand">Total Orders</div><div style="font-family:var(--font-mono); font-size:1.4rem;" id="stat-orders">–</div></div>
+        <div class="cart-summary"><div class="product-brand">Customers</div><div style="font-family:var(--font-mono); font-size:1.4rem;" id="stat-customers">–</div></div>
+        <div class="cart-summary"><div class="product-brand">Low Stock Items</div><div style="font-family:var(--font-mono); font-size:1.4rem; color:var(--rose);" id="stat-lowstock">–</div></div>
+      </div>
+      <h2 style="font-family:var(--font-display); font-size:1.2rem;">Top products (by revenue)</h2>
+      <table class="data-table" id="top-products-table">
+        <thead><tr><th>Product</th><th>Units sold</th><th>Revenue</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h2 style="font-family:var(--font-display); font-size:1.2rem; margin-top:28px;">Sales, last 30 days</h2>
+      <table class="data-table" id="sales-by-day-table">
+        <thead><tr><th>Date</th><th>Orders</th><th>Revenue</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Products -->
+    <div id="tab-products" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>Products</h1>
+        <button class="btn btn-primary" id="add-product-btn">+ Add product</button>
+      </div>
+      <table class="data-table" id="products-table">
+        <thead>
+          <tr><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Categories -->
+    <div id="tab-categories" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>Categories</h1>
+        <button class="btn btn-primary" id="add-category-btn">+ Add category</button>
+      </div>
+      <table class="data-table" id="categories-table">
+        <thead><tr><th>Name</th><th>Slug</th><th>Description</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Orders -->
+    <div id="tab-orders" style="display:none;">
+      <h1>Orders</h1>
+      <table class="data-table" id="orders-table">
+        <thead>
+          <tr><th>Order #</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Payments -->
+    <div id="tab-payments" style="display:none;">
+      <h1>Payments</h1>
+      <table class="data-table" id="payments-table">
+        <thead><tr><th>Payment #</th><th>Order #</th><th>Customer</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Inventory -->
+    <div id="tab-inventory" style="display:none;">
+      <h1>Inventory</h1>
+      <table class="data-table" id="inventory-table">
+        <thead><tr><th>Product</th><th>Brand</th><th>Stock</th><th>Reorder level</th><th>Adjust</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Customers -->
+    <div id="tab-customers" style="display:none;">
+      <h1>Customers</h1>
+      <table class="data-table" id="customers-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total spent</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<div class="modal-overlay" id="product-modal" style="display:none;">
+  <div class="modal modal-wide">
+    <h2 id="modal-title">Add product</h2>
+    <form class="form-grid product-form" id="product-form">
+      <input type="hidden" id="product-id">
+
+      <div class="pf-row">
+        <div class="pf-field"><label for="f-brand">Brand <span class="req">*</span></label><input type="text" id="f-brand" required></div>
+        <div class="pf-field"><label for="f-name">Product name <span class="req">*</span></label><input type="text" id="f-name" required></div>
+      </div>
+
+      <div class="pf-row">
+        <div class="pf-field"><label for="f-category">Category <span class="req">*</span></label><select id="f-category"></select></div>
+        <div class="pf-field"><label for="f-shade">Shade colour</label><input type="text" id="f-shade" placeholder="optional, e.g. #C9184A"></div>
+      </div>
+
+      <div class="pf-row">
+        <div class="pf-field"><label for="f-price">Price (₹) <span class="req">*</span></label><input type="number" step="0.01" min="0" id="f-price" required></div>
+        <div class="pf-field"><label for="f-stock">Stock <span class="req">*</span></label><input type="number" min="0" id="f-stock" required></div>
+      </div>
+
+      <div class="pf-row">
+        <div class="pf-field"><label for="f-reorder">Reorder level</label><input type="number" min="0" id="f-reorder" value="10"></div>
+        <div class="pf-field"></div>
+      </div>
+
+      <div class="pf-field"><label for="f-description">Description</label><textarea id="f-description" rows="4"></textarea></div>
+
+      <div class="photo-upload">
+        <div class="photo-preview" id="photo-preview"><span>No photo</span></div>
+        <div class="photo-controls">
+          <div class="photo-title">Upload photo</div>
+          <div class="photo-hint">JPG / PNG / WebP, max 2 MB</div>
+          <div class="file-row">
+            <label for="f-image-file" class="file-btn">Choose File</label>
+            <input type="file" id="f-image-file" accept="image/jpeg,image/png,image/webp" hidden>
+            <span class="file-name" id="f-image-filename">No file chosen</span>
+          </div>
+          <label for="f-image" class="photo-title photo-or">…or image URL</label>
+          <input type="text" id="f-image" placeholder="https://... or /uploads/product.jpg">
+        </div>
+      </div>
+
+      <div class="pf-actions">
+        <button type="submit" class="btn btn-primary" id="save-product-btn">Save</button>
+        <button type="button" class="btn btn-outline" id="cancel-modal-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="category-modal" style="display:none;">
+  <div class="modal">
+    <h2 id="category-modal-title">Add category</h2>
+    <form class="form-grid" id="category-form">
+      <input type="hidden" id="category-id">
+      <div><label>Name</label><input type="text" id="c-name" required></div>
+      <div><label>Slug (used in URLs, e.g. "lipstick")</label><input type="text" id="c-slug" required></div>
+      <div><label>Description</label><textarea id="c-description" rows="2"></textarea></div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-outline" id="cancel-category-modal-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adjust-modal" style="display:none;">
+  <div class="modal">
+    <h2>Adjust stock</h2>
+    <form class="form-grid" id="adjust-form">
+      <input type="hidden" id="adjust-product-id">
+      <p id="adjust-product-name" style="font-weight:600;"></p>
+      <div><label>Change amount (use a negative number to remove stock)</label><input type="number" id="adjust-amount" required></div>
+      <div><label>Reason</label><input type="text" id="adjust-reason" placeholder="e.g. New stock delivery" required></div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-outline" id="cancel-adjust-modal-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

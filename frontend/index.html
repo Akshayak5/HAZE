@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAZE — Curated Cosmetics</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="nav-row">
+      <div class="nav-left">
+       
+        <a href="/index.html" class="brand"><span class="dot"></span>HAZE</a>
+        <a href="/login.html" id="account-link" class="nav-login-btn">Login</a>
+      </div>
+      <nav class="nav-links">
+        <a href="/index.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+        
+      </nav>
+      <div class="nav-cart-group">
+        <a href="/wishlist.html" class="nav-wishlist">♡ Wishlist · <span id="wishlist-count">0</span></a>
+        <a href="/cart.html" class="nav-cart">Bag · <span id="cart-count">0</span></a>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search products or brands...">
+      <button id="search-btn">Search</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Shade-true beauty, delivered to your door.</h1>
+    <p>Lipsticks, foundations, skincare and fragrance from brands we've tested ourselves — no filler, no guesswork on shade.</p>
+    <div class="swatch-strip">
+      <span class="swatch" style="background:#FF8FB8"></span>
+      <span class="swatch" style="background:#FFC8A2"></span>
+      <span class="swatch" style="background:#C8A8E9"></span>
+      <span class="swatch" style="background:#A8E6CF"></span>
+      <span class="swatch" style="background:#FFD66B"></span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="chip-row" id="category-chips">
+    <button class="chip active" data-slug="">All</button>
+  </div>
+
+  <div class="product-grid" id="product-grid">
+    <p>Loading products…</p>
+  </div>
+</main>
+
+<footer>HAZE</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/wishlist.js"></script>
+<script src="/js/chatbot.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

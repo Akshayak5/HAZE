@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — HAZE</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="nav-row">
+      <div class="nav-left">
+        <a href="/index.html" class="brand"><span class="dot"></span>HAZE</a>
+        <a href="/login.html" id="account-link" class="nav-login-btn">Login</a>
+      </div>
+      <nav class="nav-links">
+        <a href="/index.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+      </nav>
+      <div class="nav-cart-group">
+        <a href="/wishlist.html" class="nav-wishlist">♡ Wishlist · <span id="wishlist-count">0</span></a>
+        <a href="/cart.html" class="nav-cart">Bag · <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding:40px 0; display:grid; grid-template-columns: 1fr 1fr; gap:40px;">
+  <div>
+    <h1 style="font-family:var(--font-display);">Shipping details</h1>
+    <form class="form-grid" id="checkout-form">
+      <div>
+        <label for="name">Full name</label>
+        <input type="text" id="name" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" required>
+      </div>
+      <div>
+        <label for="address">Shipping address</label>
+        <textarea id="address" rows="3" required minlength="15" maxlength="300" placeholder="House/Flat no., Street, Area, City, State - PIN code"></textarea>
+        <small style="color:var(--muted, #777);">Include your 6-digit PIN code, e.g. 12, Civil Lines, Bijnor, Uttar Pradesh - 246701</small>
+      </div>
+      <div>
+        <label for="payment-method">Payment method</label>
+        <select id="payment-method">
+          <option value="COD">Cash on Delivery</option>
+          <option value="UPI">UPI</option>
+        </select>
+      </div>
+      <div class="upi-qr-box" id="upi-qr-box">
+        <div id="upi-qr-canvas"></div>
+        <p>Scan with any UPI app to pay <span class="upi-id">haze.store@upi</span></p>
+      </div>
+      <button type="submit" class="btn btn-primary" id="place-order-btn">Place order</button>
+    </form>
+  </div>
+  <div>
+    <h1 style="font-family:var(--font-display);">Order summary</h1>
+    <div class="cart-summary" id="order-summary">Loading…</div>
+  </div>
+</main>
+
+<footer>HAZE</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/chatbot.js"></script>
+<script src="/js/wishlist.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>

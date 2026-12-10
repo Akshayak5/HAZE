@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Wishlist — HAZE</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="nav-row">
+      <div class="nav-left">
+        <a href="/index.html" class="brand"><span class="dot"></span>HAZE</a>
+        <a href="/login.html" id="account-link" class="nav-login-btn">Login</a>
+      </div>
+      <nav class="nav-links">
+        <a href="/index.html">Shop</a>
+        <a href="/cart.html">Cart</a>
+      </nav>
+      <div class="nav-cart-group">
+        <a href="/wishlist.html" class="nav-wishlist">♡ Wishlist · <span id="wishlist-count">0</span></a>
+        <a href="/cart.html" class="nav-cart">Bag · <span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding:40px 0;">
+  <h1 style="font-family:var(--font-display);">Your Wishlist</h1>
+  <p style="color:var(--plum-light); margin-top:-8px;">Saved to your account. Tap the heart on any product to add or remove it.</p>
+  <div class="product-grid" id="wishlist-grid">
+    <p>Loading…</p>
+  </div>
+</main>
+
+<footer>HAZE</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/wishlist.js"></script>
+<script src="/js/chatbot.js"></script>
+<script>
+  async function loadWishlist() {
+    const grid = document.getElementById("wishlist-grid");
+    await wishlistReady;
+    if (!wishlistLoggedIn) {
+      grid.innerHTML = `<div class="empty-state"><h2>Log in to see your wishlist</h2><p>Your wishlist is saved to your account.</p><br><a href="/login.html"><button class="btn btn-primary">Log in</button></a></div>`;
+      return;
+    }
+    const ids = getWishlistIds();
+    if (!ids.length) {
+      grid.innerHTML = `<div class="empty-state"><h2>Your wishlist is empty</h2><p>Heart a product while browsing to save it here.</p><br><a href="/index.html"><button class="btn btn-primary">Browse products</button></a></div>`;
+      return;
+    }
+    grid.innerHTML = "<p>Loading…</p>";
+    try {
+      const products = await Promise.all(
+        ids.map((id) => Api.getProduct(id).catch(() => null))
+      );
+      const found = products.filter(Boolean);
+      if (!found.length) {
+        grid.innerHTML = `<div class="empty-state"><h2>Your wishlist is empty</h2><p>Heart a product while browsing to save it here.</p><br><a href="/index.html"><button class="btn btn-primary">Browse products</button></a></div>`;
+        return;
+      }
+      grid.innerHTML = found
+        .map(
+          (p) => `
+          <a class="product-card" href="/product.html?id=${p.ProductID}">
+            <div class="product-thumb">
+              ${p.ImageURL ? `<img src="${p.ImageURL}" alt="${p.Name}" loading="lazy" onerror="this.remove()">` : ""}
+              <span class="product-thumb-fallback">${p.Name}</span>
+              ${wishlistButtonHtml(p.ProductID)}
+              ${p.ShadeHex ? `<span class="shade-dot" style="background:${p.ShadeHex}"></span>` : ""}
+            </div>
+            <div class="product-body">
+              <span class="product-brand">${p.Brand}</span>
+              <h3 class="product-name">${p.Name}</h3>
+              ${ratingLineHtml(p.AvgRating, p.ReviewCount)}
+              <span class="product-price">${formatPrice(p.Price)}</span>
+            </div>
+          </a>`
+        )
+        .join("");
+      bindWishlistButtons(grid);
+    } catch (err) {
+      grid.innerHTML = `<p>Could not load your wishlist: ${err.message}</p>`;
+    }
+  }
+
+  // Removing a heart here should drop the card straight away.
+  window.addEventListener("wishlist-changed", loadWishlist);
+  loadWishlist();
+  updateCartBadge();
+</script>
+</body>
+</html>
