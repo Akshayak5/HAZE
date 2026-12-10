@@ -1,6 +1,6 @@
 <div align="center">
 
-# ◈ HAZE
+#  HAZE
 
 ### Beauty & Cosmetics Retail Platform
 
