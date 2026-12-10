@@ -278,15 +278,6 @@ HAZE is a complete working storefront, but a few things need attention before re
 - **Default credentials** — change the seeded admin password and set a strong `FLASK_SECRET_KEY`.
 - **Local server** — the app runs Flask's development server. Use a production WSGI server and HTTPS for deployment.
 
-## Screenshots
-
-Add images to a `docs/screenshots/` folder and link them here.
-
-- **Storefront** — `![Storefront](docs/screenshots/storefront.png)`
-- **Product page** — `![Product](docs/screenshots/product.png)`
-- **Checkout** — `![Checkout](docs/screenshots/checkout.png)`
-- **Admin dashboard** — `![Admin](docs/screenshots/admin.png)`
-
 ## Author
 
 **Akshaya K**
