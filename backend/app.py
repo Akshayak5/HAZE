@@ -35,7 +35,7 @@ DB_HOST = os.environ.get("DB_HOST", "localhost")
 DB_PORT = int(os.environ.get("DB_PORT", "3306"))
 DB_NAME = os.environ.get("DB_NAME", "hazeDB")
 DB_USER = os.environ.get("DB_USER", "haze")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "Zxcvbnm@123")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "Haze@123")
 
 
 def get_connection():
