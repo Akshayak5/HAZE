@@ -125,8 +125,8 @@ haze-retail-system/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Akshayak5/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Akshayak5/HAZE.git
+cd HAZE
 ```
 
 ### 2. Create the database
